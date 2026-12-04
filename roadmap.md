@@ -3,3 +3,7 @@
 - [x] Verify mobile navigation, filters, forms, theme switching, and desktop layout.
 - [x] Replace the broken gallery image service with project-hosted activity photos.
 - [x] Verify all gallery images load on desktop and mobile in every category.
+- [x] Strengthen the shared visual system, navigation, page headers, and reusable cards.
+- [x] Polish every page while preserving routes, content, filtering, forms, and theme behavior.
+- [x] Clean up repeated markup, inaccessible controls, placeholder links, and misleading form messages.
+- [x] Run tests and verify desktop, mobile, dark mode, filters, and forms in the browser.

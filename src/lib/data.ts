@@ -12,36 +12,115 @@ import designNight from "@/assets/gallery/design-night.jpg.asset.json";
 import clubTrip from "@/assets/gallery/club-trip.jpg.asset.json";
 
 export type Event = {
-  id: string; title: string; date: string; time: string; location: string;
-  category: "Workshop" | "Talk" | "Hackathon" | "Social"; summary: string;
-  agenda: { time: string; item: string }[]; speakers: { name: string; role: string }[];
+  id: string;
+  title: string;
+  date: string;
+  time: string;
+  location: string;
+  category: "Workshop" | "Talk" | "Hackathon" | "Social";
+  summary: string;
+  agenda: { time: string; item: string }[];
+  speakers: { name: string; role: string }[];
 };
 
 export const events: Event[] = [
-  { id: "web-bootcamp", title: "Frontend Bootcamp: React from Zero", date: "2026-12-14", time: "10:00 – 15:00", location: "Lab B-204", category: "Workshop",
+  {
+    id: "web-bootcamp",
+    title: "Frontend Bootcamp: React from Zero",
+    date: "2026-12-14",
+    time: "10:00 – 15:00",
+    location: "Lab B-204",
+    category: "Workshop",
     summary: "A hands-on day building your first React app — components, state, and deployment.",
-    agenda: [{ time: "10:00", item: "Welcome & setup" }, { time: "10:30", item: "Components and props" }, { time: "12:30", item: "Lunch break" }, { time: "13:15", item: "State & events" }, { time: "14:30", item: "Deploy & demo" }],
-    speakers: [{ name: "Omar Hassan", role: "Web & Software Lead" }, { name: "Nour El-Din", role: "Mentor" }] },
-  { id: "ai-talk", title: "AI in Industry: From Data to Decisions", date: "2026-12-18", time: "13:00 – 14:30", location: "Main Hall", category: "Talk",
+    agenda: [
+      { time: "10:00", item: "Welcome & setup" },
+      { time: "10:30", item: "Components and props" },
+      { time: "12:30", item: "Lunch break" },
+      { time: "13:15", item: "State & events" },
+      { time: "14:30", item: "Deploy & demo" },
+    ],
+    speakers: [
+      { name: "Omar Hassan", role: "Web & Software Lead" },
+      { name: "Nour El-Din", role: "Mentor" },
+    ],
+  },
+  {
+    id: "ai-talk",
+    title: "AI in Industry: From Data to Decisions",
+    date: "2026-12-18",
+    time: "13:00 – 14:30",
+    location: "Main Hall",
+    category: "Talk",
     summary: "Guest talk on how Egyptian companies use machine learning in production.",
-    agenda: [{ time: "13:00", item: "Keynote" }, { time: "13:45", item: "Case studies" }, { time: "14:10", item: "Q&A" }],
-    speakers: [{ name: "Dr. Salma Fawzy", role: "Guest Speaker" }] },
-  { id: "iot-hack", title: "E-Hack: IoT for Smart Campus", date: "2027-01-08", time: "09:00 – 21:00", location: "Innovation Hub", category: "Hackathon",
+    agenda: [
+      { time: "13:00", item: "Keynote" },
+      { time: "13:45", item: "Case studies" },
+      { time: "14:10", item: "Q&A" },
+    ],
+    speakers: [{ name: "Dr. Salma Fawzy", role: "Guest Speaker" }],
+  },
+  {
+    id: "iot-hack",
+    title: "E-Hack: IoT for Smart Campus",
+    date: "2027-01-08",
+    time: "09:00 – 21:00",
+    location: "Innovation Hub",
+    category: "Hackathon",
     summary: "12 hours, teams of four, one goal: build a sensor-driven solution for our campus.",
-    agenda: [{ time: "09:00", item: "Kick-off & teams" }, { time: "10:00", item: "Hacking starts" }, { time: "18:00", item: "Submissions" }, { time: "19:00", item: "Judging & awards" }],
-    speakers: [{ name: "Karim Adel", role: "Hardware/IoT Lead" }, { name: "Mariam Said", role: "Judge" }] },
-  { id: "media-night", title: "Media & Design Night", date: "2027-01-15", time: "17:00 – 20:00", location: "Student Center", category: "Social",
+    agenda: [
+      { time: "09:00", item: "Kick-off & teams" },
+      { time: "10:00", item: "Hacking starts" },
+      { time: "18:00", item: "Submissions" },
+      { time: "19:00", item: "Judging & awards" },
+    ],
+    speakers: [
+      { name: "Karim Adel", role: "Hardware/IoT Lead" },
+      { name: "Mariam Said", role: "Judge" },
+    ],
+  },
+  {
+    id: "media-night",
+    title: "Media & Design Night",
+    date: "2027-01-15",
+    time: "17:00 – 20:00",
+    location: "Student Center",
+    category: "Social",
     summary: "Portfolio reviews, poster design challenge, and networking with creatives.",
-    agenda: [{ time: "17:00", item: "Portfolio reviews" }, { time: "18:00", item: "Design challenge" }, { time: "19:30", item: "Awards" }],
-    speakers: [{ name: "Yara Mostafa", role: "Media & Events Lead" }] },
+    agenda: [
+      { time: "17:00", item: "Portfolio reviews" },
+      { time: "18:00", item: "Design challenge" },
+      { time: "19:30", item: "Awards" },
+    ],
+    speakers: [{ name: "Yara Mostafa", role: "Media & Events Lead" }],
+  },
 ];
 
 export const committees = [
-  { name: "Web & Software", icon: "</>", desc: "Builds websites, apps, and internal tools for the club and community.", roles: ["Frontend", "Backend", "QA"] },
-  { name: "AI & Data", icon: "∑", desc: "Explores machine learning, data analysis, and research projects.", roles: ["ML", "Data analysis", "Research"] },
-  { name: "Hardware / IoT", icon: "⚡", desc: "Prototypes embedded systems, robotics, and smart devices.", roles: ["Embedded", "Circuits", "Robotics"] },
-  { name: "Media & Events", icon: "◎", desc: "Plans events and produces photos, videos, and visual identity.", roles: ["Design", "Video", "Logistics"] },
-  { name: "Public Relations", icon: "✦", desc: "Manages partnerships, sponsors, and social media presence.", roles: ["Partnerships", "Social media", "Outreach"] },
+  {
+    name: "Web & Software",
+    desc: "Builds websites, apps, and internal tools for the club and community.",
+    roles: ["Frontend", "Backend", "QA"],
+  },
+  {
+    name: "AI & Data",
+    desc: "Explores machine learning, data analysis, and research projects.",
+    roles: ["ML", "Data analysis", "Research"],
+  },
+  {
+    name: "Hardware / IoT",
+    desc: "Prototypes embedded systems, robotics, and smart devices.",
+    roles: ["Embedded", "Circuits", "Robotics"],
+  },
+  {
+    name: "Media & Events",
+    desc: "Plans events and produces photos, videos, and visual identity.",
+    roles: ["Design", "Video", "Logistics"],
+  },
+  {
+    name: "Public Relations",
+    desc: "Manages partnerships, sponsors, and social media presence.",
+    roles: ["Partnerships", "Social media", "Outreach"],
+  },
 ];
 
 export const members = [
@@ -53,31 +132,134 @@ export const members = [
 ] as const;
 
 export const workshops = [
-  { title: "Git & GitHub Essentials", when: "Upcoming · Dec 20", status: "upcoming", desc: "Version control for teams." },
-  { title: "Python for Data Science", when: "Upcoming · Jan 3", status: "upcoming", desc: "Pandas, plots, and real datasets." },
-  { title: "Arduino Starter Lab", when: "Past · Nov 12", status: "past", desc: "Sensors, LEDs, and first circuits." },
-  { title: "UI Design with Figma", when: "Past · Oct 28", status: "past", desc: "Wireframes to clickable prototypes." },
-  { title: "Summer Coding Bootcamp", when: "Past · Aug 2026", status: "past", desc: "Six-week HTML, CSS & JS program." },
-  { title: "Community Tech Day", when: "Initiative · Ongoing", status: "initiative", desc: "Teaching kids basic coding in local schools." },
+  {
+    title: "Git & GitHub Essentials",
+    when: "Upcoming · Dec 20",
+    status: "upcoming",
+    desc: "Version control for teams.",
+  },
+  {
+    title: "Python for Data Science",
+    when: "Upcoming · Jan 3",
+    status: "upcoming",
+    desc: "Pandas, plots, and real datasets.",
+  },
+  {
+    title: "Arduino Starter Lab",
+    when: "Past · Nov 12",
+    status: "past",
+    desc: "Sensors, LEDs, and first circuits.",
+  },
+  {
+    title: "UI Design with Figma",
+    when: "Past · Oct 28",
+    status: "past",
+    desc: "Wireframes to clickable prototypes.",
+  },
+  {
+    title: "Summer Coding Bootcamp",
+    when: "Past · Aug 2026",
+    status: "past",
+    desc: "Six-week HTML, CSS & JS program.",
+  },
+  {
+    title: "Community Tech Day",
+    when: "Initiative · Ongoing",
+    status: "initiative",
+    desc: "Teaching kids basic coding in local schools.",
+  },
 ];
 
 export const news = [
-  { title: "E club wins 2nd place at regional hackathon", date: "Nov 28, 2026" },
-  { title: "New Hardware Lab opens for members", date: "Nov 15, 2026" },
-  { title: "Registrations open for winter bootcamps", date: "Nov 2, 2026" },
+  {
+    title: "E club wins 2nd place at regional hackathon",
+    date: "Nov 28, 2026",
+    summary:
+      "Our team turned a weekend idea into a working prototype and brought home a new award.",
+  },
+  {
+    title: "New Hardware Lab opens for members",
+    date: "Nov 15, 2026",
+    summary: "More space, more components, and more room to experiment with embedded projects.",
+  },
+  {
+    title: "Registrations open for winter bootcamps",
+    date: "Nov 2, 2026",
+    summary: "Choose your track and join a practical learning series during the winter break.",
+  },
 ];
 
 export const gallery = [
-  { title: "Hackathon finals", cat: "Hackathons", src: hackathonFinals.url, alt: "Laptops and electronics on a shared project table" },
-  { title: "Team brainstorm", cat: "Hackathons", src: teamBrainstorm.url, alt: "A team collaborating on laptop projects" },
-  { title: "Awards ceremony", cat: "Hackathons", src: awardsCeremony.url, alt: "Participants gathered for a community presentation" },
-  { title: "React workshop", cat: "Workshops", src: reactWorkshop.url, alt: "Programming code on a computer screen" },
-  { title: "Arduino lab", cat: "Workshops", src: arduinoLab.url, alt: "Electronic circuit board and components" },
-  { title: "Robotics demo", cat: "Workshops", src: roboticsDemo.url, alt: "A small humanoid robot" },
-  { title: "AI keynote", cat: "Talks", src: aiKeynote.url, alt: "Microphone prepared for a speaker" },
-  { title: "Panel discussion", cat: "Talks", src: panelDiscussion.url, alt: "An audience attending a technology conference" },
-  { title: "Guest lecture", cat: "Talks", src: guestLecture.url, alt: "Students attending a classroom lecture" },
-  { title: "Welcome day", cat: "Social", src: welcomeDay.url, alt: "Students collaborating in a library" },
-  { title: "Design night", cat: "Social", src: designNight.url, alt: "Digital illustration work on a drawing tablet" },
-  { title: "Club trip", cat: "Social", src: clubTrip.url, alt: "Friends gathered outdoors by the water" },
+  {
+    title: "Hackathon finals",
+    cat: "Hackathons",
+    src: hackathonFinals.url,
+    alt: "Laptops and electronics on a shared project table",
+  },
+  {
+    title: "Team brainstorm",
+    cat: "Hackathons",
+    src: teamBrainstorm.url,
+    alt: "A team collaborating on laptop projects",
+  },
+  {
+    title: "Awards ceremony",
+    cat: "Hackathons",
+    src: awardsCeremony.url,
+    alt: "Participants gathered for a community presentation",
+  },
+  {
+    title: "React workshop",
+    cat: "Workshops",
+    src: reactWorkshop.url,
+    alt: "Programming code on a computer screen",
+  },
+  {
+    title: "Arduino lab",
+    cat: "Workshops",
+    src: arduinoLab.url,
+    alt: "Electronic circuit board and components",
+  },
+  {
+    title: "Robotics demo",
+    cat: "Workshops",
+    src: roboticsDemo.url,
+    alt: "A small humanoid robot",
+  },
+  {
+    title: "AI keynote",
+    cat: "Talks",
+    src: aiKeynote.url,
+    alt: "Microphone prepared for a speaker",
+  },
+  {
+    title: "Panel discussion",
+    cat: "Talks",
+    src: panelDiscussion.url,
+    alt: "An audience attending a technology conference",
+  },
+  {
+    title: "Guest lecture",
+    cat: "Talks",
+    src: guestLecture.url,
+    alt: "Students attending a classroom lecture",
+  },
+  {
+    title: "Welcome day",
+    cat: "Social",
+    src: welcomeDay.url,
+    alt: "Students collaborating in a library",
+  },
+  {
+    title: "Design night",
+    cat: "Social",
+    src: designNight.url,
+    alt: "Digital illustration work on a drawing tablet",
+  },
+  {
+    title: "Club trip",
+    cat: "Social",
+    src: clubTrip.url,
+    alt: "Friends gathered outdoors by the water",
+  },
 ];
