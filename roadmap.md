@@ -1,3 +1,5 @@
 - [x] Adapt shared navigation, spacing, typography, and touch targets for mobile.
 - [x] Adapt gallery, home, events, and forms to narrow screens.
 - [x] Verify mobile navigation, filters, forms, theme switching, and desktop layout.
+- [x] Replace the broken gallery image service with project-hosted activity photos.
+- [x] Verify all gallery images load on desktop and mobile in every category.

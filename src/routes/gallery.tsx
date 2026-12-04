@@ -19,7 +19,7 @@ function Gallery() {
         <div className="mt-5 grid grid-cols-1 gap-4 min-[400px]:grid-cols-2 sm:mt-8 md:grid-cols-4">
           {list.map((p) => (
             <figure key={p.title} className="card-site card-hover overflow-hidden">
-              <img src={`https://loremflickr.com/600/600/${p.tag}?lock=${gallery.indexOf(p) + 1}`} alt={p.title} loading="lazy" className="aspect-square w-full object-cover" />
+              <img src={p.src} alt={p.alt} loading="lazy" decoding="async" width={600} height={600} className="aspect-square w-full object-cover" />
               <figcaption className="p-4"><p className="text-sm font-semibold leading-relaxed sm:text-base">{p.title}</p><p className="mt-1 text-xs text-muted-foreground">{p.cat}</p></figcaption>
             </figure>
           ))}

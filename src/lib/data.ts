@@ -1,3 +1,16 @@
+import hackathonFinals from "@/assets/gallery/hackathon-finals.jpg.asset.json";
+import teamBrainstorm from "@/assets/gallery/team-brainstorm.jpg.asset.json";
+import awardsCeremony from "@/assets/gallery/awards-ceremony.jpg.asset.json";
+import reactWorkshop from "@/assets/gallery/react-workshop.jpg.asset.json";
+import arduinoLab from "@/assets/gallery/arduino-lab.jpg.asset.json";
+import roboticsDemo from "@/assets/gallery/robotics-demo.jpg.asset.json";
+import aiKeynote from "@/assets/gallery/ai-keynote.jpg.asset.json";
+import panelDiscussion from "@/assets/gallery/panel-discussion.jpg.asset.json";
+import guestLecture from "@/assets/gallery/guest-lecture.jpg.asset.json";
+import welcomeDay from "@/assets/gallery/welcome-day.jpg.asset.json";
+import designNight from "@/assets/gallery/design-night.jpg.asset.json";
+import clubTrip from "@/assets/gallery/club-trip.jpg.asset.json";
+
 export type Event = {
   id: string; title: string; date: string; time: string; location: string;
   category: "Workshop" | "Talk" | "Hackathon" | "Social"; summary: string;
@@ -55,16 +68,16 @@ export const news = [
 ];
 
 export const gallery = [
-  { title: "Hackathon finals", cat: "Hackathons", tag: "hackathon" },
-  { title: "Team brainstorm", cat: "Hackathons", tag: "teamwork,laptop" },
-  { title: "Awards ceremony", cat: "Hackathons", tag: "award,students" },
-  { title: "React workshop", cat: "Workshops", tag: "coding,programming" },
-  { title: "Arduino lab", cat: "Workshops", tag: "arduino" },
-  { title: "Robotics demo", cat: "Workshops", tag: "robotics" },
-  { title: "AI keynote", cat: "Talks", tag: "conference,speaker" },
-  { title: "Panel discussion", cat: "Talks", tag: "panel,discussion" },
-  { title: "Guest lecture", cat: "Talks", tag: "lecture,university" },
-  { title: "Welcome day", cat: "Social", tag: "students,university" },
-  { title: "Design night", cat: "Social", tag: "design,creative" },
-  { title: "Club trip", cat: "Social", tag: "students,friends" },
+  { title: "Hackathon finals", cat: "Hackathons", src: hackathonFinals.url, alt: "Laptops and electronics on a shared project table" },
+  { title: "Team brainstorm", cat: "Hackathons", src: teamBrainstorm.url, alt: "A team collaborating on laptop projects" },
+  { title: "Awards ceremony", cat: "Hackathons", src: awardsCeremony.url, alt: "Participants gathered for a community presentation" },
+  { title: "React workshop", cat: "Workshops", src: reactWorkshop.url, alt: "Programming code on a computer screen" },
+  { title: "Arduino lab", cat: "Workshops", src: arduinoLab.url, alt: "Electronic circuit board and components" },
+  { title: "Robotics demo", cat: "Workshops", src: roboticsDemo.url, alt: "A small humanoid robot" },
+  { title: "AI keynote", cat: "Talks", src: aiKeynote.url, alt: "Microphone prepared for a speaker" },
+  { title: "Panel discussion", cat: "Talks", src: panelDiscussion.url, alt: "An audience attending a technology conference" },
+  { title: "Guest lecture", cat: "Talks", src: guestLecture.url, alt: "Students attending a classroom lecture" },
+  { title: "Welcome day", cat: "Social", src: welcomeDay.url, alt: "Students collaborating in a library" },
+  { title: "Design night", cat: "Social", src: designNight.url, alt: "Digital illustration work on a drawing tablet" },
+  { title: "Club trip", cat: "Social", src: clubTrip.url, alt: "Friends gathered outdoors by the water" },
 ];
