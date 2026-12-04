@@ -40,12 +40,12 @@ function Register() {
           </div>
         ) : (
           <form onSubmit={onSubmit} noValidate className="card-site grid gap-5 p-8 sm:grid-cols-2">
-            <F label="Full Name" name="fullName" err={errors.fullName} full />
-            <F label="University ID" name="universityId" err={errors.universityId} />
-            <F label="Phone" name="phone" type="tel" err={errors.phone} />
-            <F label="Email" name="email" type="email" err={errors.email} full />
-            <S label="Selected Event" name="event" err={errors.event} def={event} options={events.map((e) => [e.id, e.title])} />
-            <S label="Committee / Track" name="committee" err={errors.committee} options={committees.map((c) => [c.name, c.name])} />
+            <F label="Full Name" name="fullName" err={errors["fullName"]} full />
+            <F label="University ID" name="universityId" err={errors["universityId"]} />
+            <F label="Phone" name="phone" type="tel" err={errors["phone"]} />
+            <F label="Email" name="email" type="email" err={errors["email"]} full />
+            <S label="Selected Event" name="event" err={errors["event"]} def={event} options={events.map((e) => [e.id, e.title])} />
+            <S label="Committee / Track" name="committee" err={errors["committee"]} options={committees.map((c) => [c.name, c.name])} />
             <button className="btn-primary sm:col-span-2" type="submit">Submit registration</button>
           </form>
         )}
@@ -54,7 +54,7 @@ function Register() {
   );
 }
 
-function F({ label, name, type = "text", err, full }: { label: string; name: string; type?: string; err?: string; full?: boolean }) {
+function F({ label, name, type = "text", err, full }: { label: string; name: string; type?: string; err?: string | undefined; full?: boolean }) {
   return (
     <label className={full ? "sm:col-span-2" : ""}>
       <span className="text-sm font-semibold">{label} *</span>
@@ -64,7 +64,7 @@ function F({ label, name, type = "text", err, full }: { label: string; name: str
   );
 }
 
-function S({ label, name, err, options, def }: { label: string; name: string; err?: string; options: string[][]; def?: string }) {
+function S({ label, name, err, options, def }: { label: string; name: string; err?: string | undefined; options: string[][]; def?: string | undefined }) {
   return (
     <label>
       <span className="text-sm font-semibold">{label} *</span>

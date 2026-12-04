@@ -29,8 +29,8 @@ function Contact() {
               {errors[n] && <span className="text-sm text-destructive">{errors[n]}</span>}</label>
           ))}
           <label className="block"><span className="text-sm font-semibold">Message *</span>
-            <textarea name="message" rows={5} className={`field mt-1 ${errors.message ? "border-destructive" : ""}`} />
-            {errors.message && <span className="text-sm text-destructive">{errors.message}</span>}</label>
+            <textarea name="message" rows={5} className={`field mt-1 ${errors["message"] ? "border-destructive" : ""}`} />
+            {errors["message"] && <span className="text-sm text-destructive">{errors["message"]}</span>}</label>
           <button className="btn-primary" type="submit">Send message</button>
         </form>
         <aside className="space-y-4 lg:col-span-2">
