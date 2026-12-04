@@ -59,4 +59,6 @@ export const gallery = [
   { title: "React workshop", cat: "Workshops" }, { title: "Arduino lab", cat: "Workshops" },
   { title: "Welcome day", cat: "Social" }, { title: "Design night", cat: "Social" },
   { title: "AI keynote", cat: "Talks" }, { title: "Panel discussion", cat: "Talks" },
+  { title: "Robotics demo", cat: "Workshops" }, { title: "Awards ceremony", cat: "Hackathons" },
+  { title: "Club trip", cat: "Social" }, { title: "Guest lecture", cat: "Talks" },
 ];

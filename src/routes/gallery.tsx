@@ -7,7 +7,6 @@ import { seo } from "@/lib/seo";
 export const Route = createFileRoute("/gallery")({ head: () => seo("Gallery", "Photos from E club events, sessions and activities."), component: Gallery });
 
 const cats = ["All", "Hackathons", "Workshops", "Talks", "Social"];
-const tints = ["bg-primary", "bg-accent", "bg-ink", "bg-secondary"];
 
 function Gallery() {
   const [c, setC] = useState("All");
@@ -20,7 +19,7 @@ function Gallery() {
         <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">
           {list.map((p, i) => (
             <figure key={p.title} className="card-site card-hover overflow-hidden">
-              <div className={`aspect-square ${tints[i % 4]} opacity-80`} />
+              <img src={`https://picsum.photos/seed/eclub-${i}/600/600`} alt={p.title} loading="lazy" className="aspect-square w-full object-cover" />
               <figcaption className="p-3"><p className="font-semibold">{p.title}</p><p className="text-xs text-muted-foreground">{p.cat}</p></figcaption>
             </figure>
           ))}
