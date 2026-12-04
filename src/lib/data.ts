@@ -55,10 +55,16 @@ export const news = [
 ];
 
 export const gallery = [
-  { title: "Hackathon finals", cat: "Hackathons" }, { title: "Team brainstorm", cat: "Hackathons" },
-  { title: "React workshop", cat: "Workshops" }, { title: "Arduino lab", cat: "Workshops" },
-  { title: "Welcome day", cat: "Social" }, { title: "Design night", cat: "Social" },
-  { title: "AI keynote", cat: "Talks" }, { title: "Panel discussion", cat: "Talks" },
-  { title: "Robotics demo", cat: "Workshops" }, { title: "Awards ceremony", cat: "Hackathons" },
-  { title: "Club trip", cat: "Social" }, { title: "Guest lecture", cat: "Talks" },
+  { title: "Hackathon finals", cat: "Hackathons", tag: "hackathon" },
+  { title: "Team brainstorm", cat: "Hackathons", tag: "teamwork,laptop" },
+  { title: "Awards ceremony", cat: "Hackathons", tag: "award,students" },
+  { title: "React workshop", cat: "Workshops", tag: "coding,programming" },
+  { title: "Arduino lab", cat: "Workshops", tag: "arduino" },
+  { title: "Robotics demo", cat: "Workshops", tag: "robotics" },
+  { title: "AI keynote", cat: "Talks", tag: "conference,speaker" },
+  { title: "Panel discussion", cat: "Talks", tag: "panel,discussion" },
+  { title: "Guest lecture", cat: "Talks", tag: "lecture,university" },
+  { title: "Welcome day", cat: "Social", tag: "students,university" },
+  { title: "Design night", cat: "Social", tag: "design,creative" },
+  { title: "Club trip", cat: "Social", tag: "students,friends" },
 ];
