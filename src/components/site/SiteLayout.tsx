@@ -1,6 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, Moon, Sun, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { useTheme } from "@/hooks/use-theme";
 
 const nav = [
   { to: "/", label: "Home" }, { to: "/about", label: "About" }, { to: "/committees", label: "Committees" },
@@ -10,6 +12,8 @@ const nav = [
 
 export function SiteLayout({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
+  const { theme, toggleTheme } = useTheme();
+  const themeLabel = theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
   return (
     <div className="flex min-h-screen flex-col">
       <header className="sticky top-0 z-50 border-b border-border bg-background/85 backdrop-blur">
@@ -21,7 +25,12 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             ))}
             <Link to="/register" className="btn-primary ml-2">Register</Link>
           </nav>
-          <button className="lg:hidden" aria-label="Toggle menu" onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
+          <div className="flex shrink-0 items-center gap-2">
+            <Button variant="ghost" size="icon" aria-label={themeLabel} title={themeLabel} onClick={toggleTheme}>
+              {theme === "dark" ? <Sun /> : <Moon />}
+            </Button>
+            <Button variant="ghost" size="icon" className="lg:hidden" aria-label="Toggle menu" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</Button>
+          </div>
         </div>
         {open && (
           <nav className="container-site flex flex-col gap-1 pb-4 lg:hidden">

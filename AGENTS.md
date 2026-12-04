@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Keep theme selection in the shared site layout through `useTheme`, with browser-only preference storage and global semantic CSS tokens, so every page shares the same theme without server-side browser access.
