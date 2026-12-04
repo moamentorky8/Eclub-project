@@ -6,7 +6,7 @@ import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/members")({ head: () => seo("Members", "Meet E club's leadership, mentors and members."), component: Members });
 
-const groups = ["All", "Leadership", "Mentor", "Member"] as const;
+const groups = ["All", "Leadership", "Member"] as const;
 
 function Members() {
   const [q, setQ] = useState("");

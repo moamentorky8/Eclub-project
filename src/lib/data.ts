@@ -32,18 +32,11 @@ export const committees = [
 ];
 
 export const members = [
-  { name: "Ahmed Tarek", role: "President", group: "Leadership" },
-  { name: "Mona Ibrahim", role: "Vice President", group: "Leadership" },
-  { name: "Omar Hassan", role: "Web & Software Lead", group: "Leadership" },
-  { name: "Karim Adel", role: "Hardware/IoT Lead", group: "Leadership" },
-  { name: "Yara Mostafa", role: "Media & Events Lead", group: "Leadership" },
-  { name: "Nour El-Din", role: "Frontend Mentor", group: "Mentor" },
-  { name: "Dr. Salma Fawzy", role: "AI Advisor", group: "Mentor" },
-  { name: "Hana Youssef", role: "Data Analyst", group: "Member" },
-  { name: "Mostafa Ali", role: "Backend Developer", group: "Member" },
-  { name: "Laila Samir", role: "Graphic Designer", group: "Member" },
-  { name: "Youssef Nabil", role: "Embedded Engineer", group: "Member" },
-  { name: "Reem Khaled", role: "PR Coordinator", group: "Member" },
+  { name: "Moamen Abdelfattah", role: "Team Leader", group: "Leadership" },
+  { name: "Malak Mohamed Bawady", role: "Member", group: "Member" },
+  { name: "Mariam Mohamed Qubisy", role: "Member", group: "Member" },
+  { name: "Sara Hanfi Ahmed", role: "Member", group: "Member" },
+  { name: "Sama Ahmed Mostafa", role: "Member", group: "Member" },
 ] as const;
 
 export const workshops = [
