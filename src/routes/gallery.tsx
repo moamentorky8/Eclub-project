@@ -15,12 +15,12 @@ function Gallery() {
     <>
       <PageHeader eyebrow="Gallery" title="Moments from the club." />
       <section className="container-site py-12">
-        <div className="flex flex-wrap gap-2">{cats.map((x) => <button key={x} onClick={() => setC(x)} className={`chip ${c === x ? "chip-active" : ""}`}>{x}</button>)}</div>
-        <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">
+        <div className="flex gap-2 overflow-x-auto pb-2 sm:flex-wrap" aria-label="Gallery categories">{cats.map((x) => <button key={x} onClick={() => setC(x)} aria-pressed={c === x} className={`chip shrink-0 ${c === x ? "chip-active" : ""}`}>{x}</button>)}</div>
+        <div className="mt-5 grid grid-cols-1 gap-4 min-[400px]:grid-cols-2 sm:mt-8 md:grid-cols-4">
           {list.map((p) => (
             <figure key={p.title} className="card-site card-hover overflow-hidden">
               <img src={`https://loremflickr.com/600/600/${p.tag}?lock=${gallery.indexOf(p) + 1}`} alt={p.title} loading="lazy" className="aspect-square w-full object-cover" />
-              <figcaption className="p-3"><p className="font-semibold">{p.title}</p><p className="text-xs text-muted-foreground">{p.cat}</p></figcaption>
+              <figcaption className="p-4"><p className="text-sm font-semibold leading-relaxed sm:text-base">{p.title}</p><p className="mt-1 text-xs text-muted-foreground">{p.cat}</p></figcaption>
             </figure>
           ))}
         </div>

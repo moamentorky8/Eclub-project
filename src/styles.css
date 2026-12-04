@@ -162,7 +162,7 @@
   }
 }
 
-@utility container-site { width: 100%; max-width: 80rem; margin-inline: auto; padding-inline: 1.25rem; }
+@utility container-site { width: 100%; max-width: 80rem; margin-inline: auto; padding-inline: 1rem; @media (min-width: 640px) { padding-inline: 1.25rem; } }
 @utility hero-surface { background-color: var(--background); background-image: var(--gradient-hero); }
 @utility eyebrow { font-family: var(--font-display); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--primary); }
 @utility card-site { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-card); transition: transform .25s ease, box-shadow .25s ease; }
@@ -176,4 +176,18 @@
 @utility chip { padding: .35rem .85rem; border-radius: 999px; font-size: .85rem; font-weight: 600; border: 1px solid var(--border); background: var(--card); }
 @utility chip-active { background: var(--ink); color: var(--ink-foreground); border-color: var(--ink); }
 @utility badge-site { display: inline-block; padding: .15rem .6rem; border-radius: 999px; font-size: .72rem; font-weight: 700; background: color-mix(in oklab, var(--primary) 12%, transparent); color: var(--primary); }
-@layer base { body { font-family: var(--font-sans); } h1,h2,h3 { font-family: var(--font-display); letter-spacing: -0.02em; } }
+@layer base { body { font-family: var(--font-sans); } h1,h2,h3 { font-family: var(--font-display); letter-spacing: 0; } }
+
+@media (max-width: 639px) {
+  .eyebrow { letter-spacing: 0; line-height: 1.6; }
+  .nav-link { display: flex; align-items: center; min-height: 44px; }
+  .chip, .btn-primary, .btn-accent, .btn-outline { min-height: 44px; justify-content: center; }
+  .field { min-width: 0; min-height: 48px; font-size: 16px; }
+  .card-site { min-width: 0; overflow-wrap: anywhere; }
+  .container-site.py-12, .container-site.py-16 { padding-block: 2rem; }
+  .card-hover:hover { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-site, .btn-primary, .btn-accent, .btn-outline, .nav-link { transition: none; }
+}

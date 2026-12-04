@@ -1,0 +1,3 @@
+- [x] Adapt shared navigation, spacing, typography, and touch targets for mobile.
+- [x] Adapt gallery, home, events, and forms to narrow screens.
+- [x] Verify mobile navigation, filters, forms, theme switching, and desktop layout.

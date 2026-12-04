@@ -19,7 +19,7 @@ function Events() {
       <section className="container-site py-12">
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div className="relative md:w-80"><Search className="absolute left-3 top-3 text-muted-foreground" size={18} /><input className="field pl-10" placeholder="Search events…" value={q} onChange={(e) => setQ(e.target.value)} /></div>
-          <div className="flex flex-wrap gap-2">{cats.map((c) => <button key={c} onClick={() => setCat(c)} className={`chip ${cat === c ? "chip-active" : ""}`}>{c}</button>)}</div>
+          <div className="flex min-w-0 gap-2 overflow-x-auto pb-2 sm:flex-wrap">{cats.map((c) => <button key={c} onClick={() => setCat(c)} aria-pressed={cat === c} className={`chip shrink-0 ${cat === c ? "chip-active" : ""}`}>{c}</button>)}</div>
         </div>
         <div className="mt-8 grid gap-5 md:grid-cols-2">
           {list.map((e) => (
@@ -32,7 +32,7 @@ function Events() {
                 <p className="flex items-center gap-2"><Clock size={15} />{e.time}</p>
                 <p className="flex items-center gap-2"><MapPin size={15} />{e.location}</p>
               </div>
-              <div className="mt-5 flex gap-3">
+              <div className="mt-5 grid grid-cols-2 gap-3 sm:flex">
                 <Link to="/events/$eventId" params={{ eventId: e.id }} className="btn-outline">Details</Link>
                 <Link to="/register" search={{ event: e.id }} className="btn-primary">Register</Link>
               </div>

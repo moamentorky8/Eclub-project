@@ -21,7 +21,7 @@ function Contact() {
     <>
       <PageHeader eyebrow="Contact" title="Let's talk." />
       <section className="container-site grid gap-8 py-12 lg:grid-cols-5">
-        <form onSubmit={onSubmit} noValidate className="card-site space-y-4 p-8 lg:col-span-3">
+        <form onSubmit={onSubmit} noValidate className="card-site space-y-4 p-5 sm:p-8 lg:col-span-3">
           {sent && <p role="status" className="rounded-lg bg-success/10 p-3 font-semibold text-success">Thanks! Your message was sent — we'll reply within 2 days.</p>}
           {(["name", "email"] as const).map((n) => (
             <label key={n} className="block"><span className="text-sm font-semibold capitalize">{n} *</span>
@@ -31,13 +31,13 @@ function Contact() {
           <label className="block"><span className="text-sm font-semibold">Message *</span>
             <textarea name="message" rows={5} className={`field mt-1 ${errors["message"] ? "border-destructive" : ""}`} />
             {errors["message"] && <span className="text-sm text-destructive">{errors["message"]}</span>}</label>
-          <button className="btn-primary" type="submit">Send message</button>
+          <button className="btn-primary w-full sm:w-auto" type="submit">Send message</button>
         </form>
         <aside className="space-y-4 lg:col-span-2">
           <div className="card-site space-y-3 p-6">
-            <p className="flex items-center gap-3"><Mail size={18} className="text-primary" />amigomomen@gmail.com</p>
-            <p className="flex items-center gap-3"><Phone size={18} className="text-primary" />+20 1030886476</p>
-            <p className="flex items-center gap-3"><MapPin size={18} className="text-primary" />Borg El Arab Technological University, Alexandria</p>
+            <p className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3"><Mail size={18} className="shrink-0 text-primary" /><span className="min-w-0 break-words">amigomomen@gmail.com</span></p>
+            <p className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3"><Phone size={18} className="shrink-0 text-primary" /><span className="min-w-0">+20 1030886476</span></p>
+            <p className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-3"><MapPin size={18} className="mt-1 shrink-0 text-primary" /><span className="min-w-0">Borg El Arab Technological University, Alexandria</span></p>
           </div>
           <div className="card-site flex gap-3 p-6">
             {[Facebook, Instagram, Linkedin].map((I, i) => <a key={i} href="#" aria-label="Social link" className="chip hover:text-primary"><I size={18} /></a>)}
