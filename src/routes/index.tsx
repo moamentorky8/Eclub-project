@@ -185,11 +185,17 @@ function Index() {
             Ready to build something worth sharing?
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
-            Choose your track and join an upcoming session. No experience required — just curiosity.
+            Tell us what excites you and let AI match you with the right event, workshop, or
+            committee.
           </p>
-          <Link to="/register" className="btn-primary mt-7">
-            Register for an event <ArrowRight size={17} aria-hidden="true" />
-          </Link>
+          <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
+            <Link to="/recommendations" className="btn-accent">
+              Get my recommendations <Sparkles size={17} aria-hidden="true" />
+            </Link>
+            <Link to="/register" className="btn-outline">
+              Register for an event <ArrowRight size={17} aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </section>
     </>

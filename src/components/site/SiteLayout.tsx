@@ -9,6 +9,7 @@ const nav = [
   { to: "/about", label: "About" },
   { to: "/committees", label: "Committees" },
   { to: "/events", label: "Events" },
+  { to: "/recommendations", label: "For You" },
   { to: "/workshops", label: "Workshops" },
   { to: "/members", label: "Members" },
   { to: "/gallery", label: "Gallery" },
@@ -39,7 +40,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
         Skip to content
       </a>
       <header className="sticky top-0 z-50 border-b border-border/80 bg-background/90 backdrop-blur-xl">
-        <div className="container-site grid h-[4.5rem] grid-cols-[minmax(0,1fr)_auto] items-center gap-3 xl:flex xl:justify-between">
+        <div className="container-site grid h-[4.5rem] grid-cols-[minmax(0,1fr)_auto] items-center gap-3 min-[1400px]:flex min-[1400px]:justify-between">
           <Link
             to="/"
             onClick={() => setOpen(false)}
@@ -48,7 +49,10 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           >
             <Brand />
           </Link>
-          <nav aria-label="Main navigation" className="hidden items-center gap-0.5 xl:flex">
+          <nav
+            aria-label="Main navigation"
+            className="hidden items-center gap-0.5 min-[1400px]:flex"
+          >
             {nav.map((item) => (
               <Link
                 key={item.to}
@@ -78,7 +82,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             <Button
               variant="ghost"
               size="icon"
-              className="h-11 w-11 rounded-xl xl:hidden"
+              className="h-11 w-11 rounded-xl min-[1400px]:hidden"
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
               aria-controls="mobile-navigation"
@@ -92,7 +96,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           <nav
             id="mobile-navigation"
             aria-label="Mobile navigation"
-            className="container-site flex max-h-[calc(100dvh-4.5rem)] flex-col gap-1 overflow-y-auto border-t border-border py-3 xl:hidden"
+            className="container-site flex max-h-[calc(100dvh-4.5rem)] flex-col gap-1 overflow-y-auto border-t border-border py-3 min-[1400px]:hidden"
           >
             {nav.map((item) => (
               <Link

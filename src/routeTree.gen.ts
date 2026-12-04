@@ -15,6 +15,7 @@ import { Route as CommitteesRouteImport } from './routes/committees'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as MembersRouteImport } from './routes/members'
+import { Route as RecommendationsRouteImport } from './routes/recommendations'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as WorkshopsRouteImport } from './routes/workshops'
 import { Route as EventsIndexRouteImport } from './routes/events.index'
@@ -50,6 +51,11 @@ const MembersRoute = MembersRouteImport.update({
   path: '/members',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RecommendationsRoute = RecommendationsRouteImport.update({
+  id: '/recommendations',
+  path: '/recommendations',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RegisterRoute = RegisterRouteImport.update({
   id: '/register',
   path: '/register',
@@ -78,6 +84,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/gallery': typeof GalleryRoute
   '/members': typeof MembersRoute
+  '/recommendations': typeof RecommendationsRoute
   '/register': typeof RegisterRoute
   '/workshops': typeof WorkshopsRoute
   '/events/$eventId': typeof EventsEventIdRoute
@@ -90,6 +97,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/gallery': typeof GalleryRoute
   '/members': typeof MembersRoute
+  '/recommendations': typeof RecommendationsRoute
   '/register': typeof RegisterRoute
   '/workshops': typeof WorkshopsRoute
   '/events/$eventId': typeof EventsEventIdRoute
@@ -103,6 +111,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/gallery': typeof GalleryRoute
   '/members': typeof MembersRoute
+  '/recommendations': typeof RecommendationsRoute
   '/register': typeof RegisterRoute
   '/workshops': typeof WorkshopsRoute
   '/events/$eventId': typeof EventsEventIdRoute
@@ -117,6 +126,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/gallery'
     | '/members'
+    | '/recommendations'
     | '/register'
     | '/workshops'
     | '/events/$eventId'
@@ -129,6 +139,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/gallery'
     | '/members'
+    | '/recommendations'
     | '/register'
     | '/workshops'
     | '/events/$eventId'
@@ -141,6 +152,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/gallery'
     | '/members'
+    | '/recommendations'
     | '/register'
     | '/workshops'
     | '/events/$eventId'
@@ -154,6 +166,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   GalleryRoute: typeof GalleryRoute
   MembersRoute: typeof MembersRoute
+  RecommendationsRoute: typeof RecommendationsRoute
   RegisterRoute: typeof RegisterRoute
   WorkshopsRoute: typeof WorkshopsRoute
   EventsEventIdRoute: typeof EventsEventIdRoute
@@ -204,6 +217,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MembersRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/recommendations': {
+      id: '/recommendations'
+      path: '/recommendations'
+      fullPath: '/recommendations'
+      preLoaderRoute: typeof RecommendationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/register': {
       id: '/register'
       path: '/register'
@@ -242,6 +262,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   GalleryRoute: GalleryRoute,
   MembersRoute: MembersRoute,
+  RecommendationsRoute: RecommendationsRoute,
   RegisterRoute: RegisterRoute,
   WorkshopsRoute: WorkshopsRoute,
   EventsEventIdRoute: EventsEventIdRoute,

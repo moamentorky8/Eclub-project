@@ -32,3 +32,4 @@ use the editor.
 - Keep theme selection in the shared site layout through `useTheme`, with browser-only preference storage and global semantic CSS tokens, so every page shares the same theme without server-side browser access.
 - Adapt the existing routes for mobile rather than creating separate mobile pages; keep shared touch sizing and spacing in global styles and use narrow-screen grid tracks for text beside fixed controls to prevent clipping.
 - Gallery items reference immutable project-hosted asset pointers directly, never random image services or filtered array positions, so filtering cannot change the image assigned to an item.
+- Keep AI Gateway calls inside server execution boundaries; build recommendations only from the shared club catalog and hydrate returned catalog IDs into known activities before rendering links.

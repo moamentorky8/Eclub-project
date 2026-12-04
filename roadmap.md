@@ -7,3 +7,6 @@
 - [x] Polish every page while preserving routes, content, filtering, forms, and theme behavior.
 - [x] Clean up repeated markup, inaccessible controls, placeholder links, and misleading form messages.
 - [x] Run tests and verify desktop, mobile, dark mode, filters, and forms in the browser.
+- [x] Add a public interest form and AI-powered recommendations based only on the club catalog.
+- [x] Add a polished recommendations page, navigation entry, loading, errors, and activity links.
+- [x] Test input validation, recommendation parsing, the live AI flow, mobile, and dark mode.
