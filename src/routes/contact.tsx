@@ -35,8 +35,8 @@ function Contact() {
         </form>
         <aside className="space-y-4 lg:col-span-2">
           <div className="card-site space-y-3 p-6">
-            <p className="flex items-center gap-3"><Mail size={18} className="text-primary" />eclub@batu.edu.eg</p>
-            <p className="flex items-center gap-3"><Phone size={18} className="text-primary" />+20 100 000 0000</p>
+            <p className="flex items-center gap-3"><Mail size={18} className="text-primary" />amigomomen@gmail.com</p>
+            <p className="flex items-center gap-3"><Phone size={18} className="text-primary" />+20 1030886476</p>
             <p className="flex items-center gap-3"><MapPin size={18} className="text-primary" />Borg El Arab Technological University, Alexandria</p>
           </div>
           <div className="card-site flex gap-3 p-6">
