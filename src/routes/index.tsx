@@ -1,6 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, CalendarDays, Sparkles } from "lucide-react";
-import heroImage from "@/assets/gallery/team-brainstorm.jpg.asset.json";
 import { CommitteeIcon } from "@/components/site/CommitteeIcon";
 import { EventCard } from "@/components/site/EventCard";
 import { SectionHeading } from "@/components/site/SectionHeading";
@@ -68,7 +67,7 @@ function Index() {
           <div className="relative min-w-0 lg:pl-6">
             <div className="card-site overflow-hidden rounded-3xl p-2">
               <img
-                src={heroImage.url}
+                src="/gallery/team-brainstorm.jpg"
                 alt="E club members collaborating around laptops on a shared project"
                 width={900}
                 height={650}
