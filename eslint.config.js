@@ -37,4 +37,8 @@ export default tseslint.config(
     },
   },
   eslintPluginPrettier,
+  {
+    files: ["src/integrations/supabase/**", "src/generated/**", "src/routeTree.gen.ts"],
+    rules: { "prettier/prettier": "off" },
+  },
 );

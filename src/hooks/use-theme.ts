@@ -17,7 +17,9 @@ export function useTheme() {
       try {
         const saved = window.localStorage.getItem(storageKey);
         preference.current = saved === "dark" || saved === "light" ? saved : null;
-      } catch { preference.current = null; }
+      } catch {
+        preference.current = null;
+      }
       apply(preference.current ?? (media.matches ? "dark" : "light"));
     };
     const onSystemChange = () => {
@@ -42,7 +44,9 @@ export function useTheme() {
     setTheme(next);
     try {
       window.localStorage.setItem(storageKey, next);
-    } catch { /* Theme switching remains available when storage is blocked. */ }
+    } catch {
+      return;
+    }
   }
 
   return { theme, toggleTheme };

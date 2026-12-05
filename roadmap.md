@@ -10,3 +10,9 @@
 - [x] Add a public interest form and AI-powered recommendations based only on the club catalog.
 - [x] Add a polished recommendations page, navigation entry, loading, errors, and activity links.
 - [x] Test input validation, recommendation parsing, the live AI flow, mobile, and dark mode.
+- [x] Remove comments from editable source and use natural project-owned names without breaking managed integrations.
+- [x] Normalize and validate user input consistently, with regression tests.
+- [x] Verify pages, forms, formatting, and tests after cleanup.
+- [ ] Connect Firebase and enforce the approved custom login attempt limit — waiting for Firebase configuration and a real login flow.
+- [x] Save changes to the project repository.
+- [ ] Deliver to the user's GitHub — requires the user's Git sync connection; agent cannot inspect or configure it.

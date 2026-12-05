@@ -1,26 +1,30 @@
-# Brightpath Ui Foundry
+# E club
 
-we use react frimwork
-
-This project was built with [Lovable](https://lovable.dev).
-
-**Live app**: https://brightpath-ui-foundry.lovable.app
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/6c776115-d205-4368-9104-c86eeef2e0f2).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+React website for the technology and innovation club at Borg El Arab Technological University.
 
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Install Bun, then run:
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+bun install
+bun run dev
 ```
+
+```sh
+bun run test
+bun run lint
+```
+
+## Structure
+
+- `src/routes`: pages and route metadata.
+- `src/components`: shared layout and interface controls.
+- `src/lib`: club catalog, validation, and server-side recommendations.
+- `src/test`: behavioral tests.
+
+## Current functionality
+
+Pages support mobile layouts, theme selection, gallery filtering, and AI activity recommendations. Registration and contact forms validate details only; they do not save records or send messages. Firebase authentication and database integration are pending configuration.
+
+Provider dependencies and generated integration files retain their required names. Store private credentials in the deployment's secret settings, never in source control. Firebase public web configuration is not a private database credential.

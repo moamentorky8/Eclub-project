@@ -1,14 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
-import { z } from "zod";
 import { ArrowRight, CheckCircle2, ClipboardCheck, ListChecks, UserRound } from "lucide-react";
 import { PageHeader } from "@/components/site/PageHeader";
 import { committees, events } from "@/lib/data";
-import { fieldErrors, registerSchema } from "@/lib/validation";
+import { fieldErrors, registerSchema, registrationSearchSchema } from "@/lib/validation";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/register")({
-  validateSearch: z.object({ event: z.string().optional() }),
+  validateSearch: registrationSearchSchema,
   head: () => seo("Event Registration", "Register for an upcoming E club event."),
   component: Register,
 });

@@ -1,7 +1,3 @@
-/*
- * Tailwind v4 entry: configuration and semantic design tokens live here.
- * Remote fonts are loaded by src/routes/__root.tsx, never through CSS imports.
- */
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";

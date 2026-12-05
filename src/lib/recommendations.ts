@@ -1,12 +1,11 @@
 import { z } from "zod";
 import { committees, events, workshops } from "@/lib/data";
+import { plainTextSchema } from "@/lib/input";
 
 export const recommendationInputSchema = z.object({
-  interests: z
-    .string()
-    .trim()
-    .min(3, "Tell us at least one interest so we can help.")
-    .max(800, "Keep your interests under 800 characters."),
+  interests: plainTextSchema(800).pipe(
+    z.string().min(3, "Tell us at least one interest so we can help."),
+  ),
   experience: z.enum(["beginner", "intermediate", "advanced"]),
 });
 
