@@ -67,7 +67,7 @@ function Index() {
           <div className="relative min-w-0 lg:pl-6">
             <div className="card-site overflow-hidden rounded-3xl p-2">
               <img
-                src="/gallery/team-brainstorm.jpg"
+                src="https://images.unsplash.com/photo-1758270705518-b61b40527e76?auto=format&fit=crop&w=1200&q=75"
                 alt="E club members collaborating around laptops on a shared project"
                 width={900}
                 height={650}

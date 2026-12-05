@@ -33,7 +33,7 @@ use the editor.
 
 - Keep theme selection in the shared site layout through `useTheme`, with browser-only preference storage and global semantic CSS tokens, so every page shares the same theme without server-side browser access.
 - Adapt the existing routes for mobile rather than creating separate mobile pages; keep shared touch sizing and spacing in global styles and use narrow-screen grid tracks for text beside fixed controls to prevent clipping.
-- Gallery items reference static files under `public/gallery/` (served from `/gallery/<name>.jpg`), never random image services or filtered array positions, so filtering cannot change the image assigned to an item.
+- Gallery items reference direct image URLs (Unsplash/Pexels) in `src/lib/data.ts`, never random image services or filtered array positions, so filtering cannot change the image assigned to an item.
 - Keep AI Gateway calls inside server execution boundaries; build recommendations only from the shared club catalog and hydrate returned catalog IDs into known activities before rendering links.
 - Keep plain-text normalization in the shared input module and validate catalog selections against known data, so browser forms and server functions apply the same input rules.
 - Preserve provider package names, generated files, telemetry hook names, and managed configuration when renaming application code, because these are integration contracts.
