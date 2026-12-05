@@ -432,13 +432,14 @@ export function buildRecommendations(input: RecommendationInput): HydratedRecomm
     // Past workshops can no longer be joined, so they are not suggested.
     .filter((item) => !(item.kind === "workshop" && !topics[item.catalogId]))
     .map((item) => {
-      const matched = (topics[item.catalogId] ?? []).filter((topic) =>
-        topic.words.some((word) => containsWord(text, word)),
-      );
-      const keywordHits = (topics[item.catalogId] ?? []).reduce(
-        (sum, topic) => sum + topic.words.filter((word) => containsWord(text, word)).length,
-        0,
-      );
+      const topicMatches = (topics[item.catalogId] ?? []).map((topic) => ({
+        topic,
+        keywordHits: topic.words.filter((word) => containsWord(text, word)).length,
+      }));
+      const matched = topicMatches
+        .filter(({ keywordHits }) => keywordHits > 0)
+        .map(({ topic }) => topic);
+      const keywordHits = topicMatches.reduce((sum, topic) => sum + topic.keywordHits, 0);
       const score =
         matched.length * 3 +
         Math.min(keywordHits, 4) +
