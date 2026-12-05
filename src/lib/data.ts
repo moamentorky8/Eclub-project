@@ -112,7 +112,7 @@ export const committees = [
 
 export const members = [
   { name: "Moamen Abdelfattah", role: "Team Leader", group: "Leadership" },
-  { name: "Malak Mohamed Bawady", role: "Member", group: "Member" },
+  { name: "Malak Mohamed Bawady", role: "Team Leader", group: "Leadership" },
   { name: "Mariam Mohamed Qubisy", role: "Member", group: "Member" },
   { name: "Sara Hanfi Ahmed", role: "Member", group: "Member" },
   { name: "Sama Ahmed Mostafa", role: "Member", group: "Member" },
