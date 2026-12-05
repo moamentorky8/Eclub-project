@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -46,6 +46,12 @@ function Recommendations() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [result, setResult] = useState<HydratedRecommendations | null>(null);
+  const resultsRef = useRef<HTMLElement | null>(null);
+
+  // Bring the shortlist (or a loading/error state) into view after submitting.
+  useEffect(() => {
+    if (result) resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [result]);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -59,7 +65,10 @@ function Recommendations() {
     setError("");
     setResult(null);
     try {
-      setResult(buildRecommendations(input.data));
+      const next = buildRecommendations(input.data);
+      // A short pause so the visitor sees that their request was received.
+      await new Promise((resolve) => setTimeout(resolve, 450));
+      setResult(next);
     } catch {
       setError("Something went wrong while building your shortlist. Please try again.");
     } finally {
@@ -209,7 +218,11 @@ function Recommendations() {
       )}
 
       {result && (
-        <section className="border-t border-border bg-card" aria-labelledby="recommendations-title">
+        <section
+          ref={resultsRef}
+          className="scroll-mt-24 border-t border-border bg-card"
+          aria-labelledby="recommendations-title"
+        >
           <div className="container-site section-space">
             <div className="max-w-3xl">
               <p className="eyebrow flex items-center gap-2">
