@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  buildRecommendations,
   hydrateRecommendations,
   recommendationInputSchema,
   recommendationResponseSchema,
@@ -56,5 +57,45 @@ describe("Activity recommendations", () => {
       "committee:web-software",
     ]);
     expect(hydrated.recommendations[0]?.title).toBe("Frontend Bootcamp: React from Zero");
+  });
+
+  it("recommends three real catalog items that match the visitor's interests", () => {
+    const ai = buildRecommendations({
+      interests: "AI & machine learning",
+      experience: "intermediate",
+    });
+    expect(ai.recommendations).toHaveLength(3);
+    const ids = ai.recommendations.map((item) => item.catalogId);
+    expect(ids).toContain("event:ai-talk");
+    expect(ids).toContain("committee:ai-data");
+    expect(new Set(ids).size).toBe(3);
+
+    const web = buildRecommendations({
+      interests: "I like building websites with React",
+      experience: "beginner",
+    });
+    expect(web.recommendations[0]?.catalogId).toBe("event:web-bootcamp");
+
+    const hardware = buildRecommendations({ interests: "Robotics & IoT", experience: "advanced" });
+    expect(hardware.recommendations.map((item) => item.catalogId)).toContain(
+      "committee:hardware-iot",
+    );
+  });
+
+  it("still returns three suggestions when nothing matches", () => {
+    const result = buildRecommendations({
+      interests: "cooking and football",
+      experience: "beginner",
+    });
+    expect(result.recommendations).toHaveLength(3);
+    expect(result.summary.length).toBeGreaterThan(10);
+  });
+
+  it("understands Arabic interests", () => {
+    const result = buildRecommendations({
+      interests: "بحب التصميم والجرافيك",
+      experience: "beginner",
+    });
+    expect(result.recommendations.map((item) => item.catalogId)).toContain("event:media-night");
   });
 });

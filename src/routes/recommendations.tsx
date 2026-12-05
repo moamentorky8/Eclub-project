@@ -1,5 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useServerFn } from "@tanstack/react-start";
 import { useState, type FormEvent } from "react";
 import {
   ArrowRight,
@@ -15,8 +14,8 @@ import {
   WandSparkles,
 } from "lucide-react";
 import { PageHeader } from "@/components/site/PageHeader";
-import { getPersonalizedRecommendations } from "@/lib/recommendations.functions";
 import {
+  buildRecommendations,
   recommendationInputSchema,
   type HydratedRecommendation,
   type HydratedRecommendations,
@@ -28,7 +27,7 @@ export const Route = createFileRoute("/recommendations")({
   head: () =>
     seo(
       "Activity Recommendations",
-      "Tell E club your interests and get AI-powered event, workshop, and committee recommendations.",
+      "Tell E club your interests and get event, workshop, and committee recommendations.",
     ),
   component: Recommendations,
 });
@@ -42,7 +41,6 @@ const interestExamples = [
 ];
 
 function Recommendations() {
-  const getRecommendations = useServerFn(getPersonalizedRecommendations);
   const [interests, setInterests] = useState("");
   const [experience, setExperience] = useState<RecommendationInput["experience"]>("beginner");
   const [loading, setLoading] = useState(false);
@@ -61,14 +59,9 @@ function Recommendations() {
     setError("");
     setResult(null);
     try {
-      const response = await getRecommendations({ data: input.data });
-      if (response.ok) {
-        setResult(response.data);
-      } else {
-        setError(response.message);
-      }
+      setResult(buildRecommendations(input.data));
     } catch {
-      setError("The connection was interrupted. Your interests are still here — please try again.");
+      setError("Something went wrong while building your shortlist. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -88,7 +81,7 @@ function Recommendations() {
   return (
     <>
       <PageHeader
-        eyebrow="AI-powered for you"
+        eyebrow="Personalized for you"
         title="Find your next thing at E club."
         text="Tell us what you’re curious about and get three personalized recommendations from our real events, workshops, and committees."
       />
@@ -181,7 +174,7 @@ function Recommendations() {
             <div className="mt-5 space-y-5">
               {[
                 "Share what excites you",
-                "AI matches you with club activities",
+                "We match you with club activities",
                 "Choose your favorite next step",
               ].map((step, index) => (
                 <div key={step} className="flex items-center gap-3">
@@ -238,7 +231,7 @@ function Recommendations() {
             </div>
             <p className="mt-6 flex items-start gap-2 text-xs leading-relaxed text-muted-foreground">
               <Lightbulb size={16} className="mt-0.5 shrink-0 text-primary" aria-hidden="true" />
-              AI suggestions are a starting point. Check the event details and choose what feels
+              These suggestions are a starting point. Check the event details and choose what feels
               right for you.
             </p>
           </div>
